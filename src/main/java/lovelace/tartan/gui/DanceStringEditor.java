@@ -30,6 +30,7 @@ public final class DanceStringEditor extends JPanel {
 
 	private void cancelListener(final ActionEvent ignored) {
 		field.setText(string);
+		TextUndo.startEditing(field);
 		cancel.run();
 	}
 
@@ -48,6 +49,7 @@ public final class DanceStringEditor extends JPanel {
 		super(new BorderLayout());
 		this.string = string;
 		field = new JTextField(string, 26);
+		TextUndo.startEditing(field);
 		field.addActionListener(this::okListener);
 		this.cancel = cancel;
 		this.consumer = consumer;

@@ -115,6 +115,9 @@ public final class MetadataEditingPanel extends JPanel {
 		locationAddressBox.setText(metadata.getLocationAddress());
 		timesArea.setText(metadata.getTitleTimes());
 		musiciansBox.setText(metadata.getMusicians());
+		TextUndo.startEditing(groupNameCoverBox, groupNameTitleBox, eventNameCoverBox,
+				eventNameTitleBox, dateCoverBox, dateTitleBox, locationCoverBox,
+				locationTitleBox, locationAddressBox, timesArea, musiciansBox);
 		coverImageSelector.setFilename(
 				Optional.ofNullable(metadata.getCoverImage()).map(Path::toFile)
 						.orElse(null));
