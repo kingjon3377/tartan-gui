@@ -31,8 +31,9 @@ public final class FigureEditor extends JPanel {
 		super(new BorderLayout());
 		this.figure = figure;
 		this.cancel = cancel;
-		barsField = new JTextField(Objects.toString(figure.getBars(), ""), 6);
-		descriptionField = new JTextField(figure.getDescription(), 20);
+		barsField = TextUndo.install(
+				new JTextField(Objects.toString(figure.getBars(), ""), 6));
+		descriptionField = TextUndo.install(new JTextField(figure.getDescription(), 20));
 		add(barsField, BorderLayout.LINE_START);
 		add(descriptionField, BorderLayout.CENTER);
 		// TODO: Check image path once port back to Java complete
@@ -74,8 +75,8 @@ public final class FigureEditor extends JPanel {
 		cancel.run();
 	}
 	private void cancelListener(final AWTEvent ignored) {
-		barsField.setText(Objects.toString(figure.getBars(), ""));
-		descriptionField.setText(figure.getDescription());
+		TextUndo.reset(barsField, Objects.toString(figure.getBars(), ""));
+		TextUndo.reset(descriptionField, figure.getDescription());
 		cancel.run();
 	}
 

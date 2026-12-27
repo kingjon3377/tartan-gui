@@ -24,8 +24,8 @@ import org.jspecify.annotations.Nullable;
  */
 public final class DanceDetailsPanel extends JPanel {
 	private final JLabel titleLabel = new JLabel("Dance Title:");
-	private final JTextField titleField = new JTextField();
-	private final JTextField sourceField = new JTextField();
+	private final JTextField titleField = TextUndo.install(new JTextField());
+	private final JTextField sourceField = TextUndo.install(new JTextField());
 	private final JComboBox<String> tempoBox =
 			new JComboBox<>( // TODO: Take tempos from database
 					new String[]{"Jig", "Reel", "Strathspey", "Medley", "Waltz",
@@ -71,8 +71,8 @@ public final class DanceDetailsPanel extends JPanel {
 
 	private void revertDance(final Dance dance) {
 		titleLabel.setText("Dance Title:");
-		titleField.setText(dance.getTitle());
-		sourceField.setText(dance.getSource());
+		TextUndo.reset(titleField, dance.getTitle());
+		TextUndo.reset(sourceField, dance.getSource());
 		tempoBox.setSelectedItem(dance.getTempo());
 		timesModel.setValue(dance.getTimes());
 		barsModel.setValue(dance.getLength());
@@ -81,8 +81,8 @@ public final class DanceDetailsPanel extends JPanel {
 
 	private void revertIntermission(final Intermission intermission) {
 		titleLabel.setText("Break Description:");
-		titleField.setText(intermission.getDescription());
-		sourceField.setText("");
+		TextUndo.reset(titleField, intermission.getDescription());
+		TextUndo.reset(sourceField, "");
 		tempoBox.setSelectedItem("");
 		timesModel.setValue(1);
 		barsModel.setValue(0);

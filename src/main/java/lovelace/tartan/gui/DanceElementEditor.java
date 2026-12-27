@@ -22,8 +22,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class DanceElementEditor implements TableCellEditor {
 	private final List<CellEditorListener> listeners = new ArrayList<>(10);
-	private final TableCellEditor defaultEditor =
-			new DefaultCellEditor(new JTextField());
+	private final JTextField defaultField = TextUndo.install(new JTextField());
+	private final TableCellEditor defaultEditor = new DefaultCellEditor(defaultField);
 	private @Nullable Object current = null;
 
 	@Override
@@ -39,9 +39,12 @@ public class DanceElementEditor implements TableCellEditor {
 					new DanceStringEditor(simplestMember.getString(),
 							simplestMember::setString, this::stopCellEditing);
 			case final Figure figure -> new FigureEditor(figure, this::stopCellEditing);
-			case null, default -> defaultEditor
-					.getTableCellEditorComponent(table, value, isSelected, row,
-							column);
+			case null, default -> {
+				defaultEditor.getTableCellEditorComponent(table, value, isSelected,
+						row, column);
+				TextUndo.discardHistory(defaultField);
+				yield defaultField;
+			}
 		};
 	}
 

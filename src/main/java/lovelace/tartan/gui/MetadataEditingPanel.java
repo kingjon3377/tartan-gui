@@ -72,7 +72,7 @@ public final class MetadataEditingPanel extends JPanel {
 
 	private static void setupTextFieldListener(final JTextComponent field,
 											   final Consumer<String> handler) {
-		field.getDocument()
+		TextUndo.install(field).getDocument()
 				.addDocumentListener(new TextBoxChangeListener(field, handler));
 	}
 
@@ -104,17 +104,17 @@ public final class MetadataEditingPanel extends JPanel {
 	}
 
 	public void revert() {
-		groupNameCoverBox.setText(metadata.getGroupCoverName());
-		groupNameTitleBox.setText(metadata.getGroupTitleName());
-		eventNameCoverBox.setText(metadata.getEventCoverName());
-		eventNameTitleBox.setText(metadata.getEventTitleName());
-		dateCoverBox.setText(metadata.getCoverDate());
-		dateTitleBox.setText(metadata.getTitleDate());
-		locationCoverBox.setText(metadata.getCoverLocation());
-		locationTitleBox.setText(metadata.getTitleLocation());
-		locationAddressBox.setText(metadata.getLocationAddress());
-		timesArea.setText(metadata.getTitleTimes());
-		musiciansBox.setText(metadata.getMusicians());
+		TextUndo.reset(groupNameCoverBox, metadata.getGroupCoverName());
+		TextUndo.reset(groupNameTitleBox, metadata.getGroupTitleName());
+		TextUndo.reset(eventNameCoverBox, metadata.getEventCoverName());
+		TextUndo.reset(eventNameTitleBox, metadata.getEventTitleName());
+		TextUndo.reset(dateCoverBox, metadata.getCoverDate());
+		TextUndo.reset(dateTitleBox, metadata.getTitleDate());
+		TextUndo.reset(locationCoverBox, metadata.getCoverLocation());
+		TextUndo.reset(locationTitleBox, metadata.getTitleLocation());
+		TextUndo.reset(locationAddressBox, metadata.getLocationAddress());
+		TextUndo.reset(timesArea, metadata.getTitleTimes());
+		TextUndo.reset(musiciansBox, metadata.getMusicians());
 		coverImageSelector.setFilename(
 				Optional.ofNullable(metadata.getCoverImage()).map(Path::toFile)
 						.orElse(null));

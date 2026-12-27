@@ -29,7 +29,7 @@ public final class DanceStringEditor extends JPanel {
 	}
 
 	private void cancelListener(final ActionEvent ignored) {
-		field.setText(string);
+		TextUndo.reset(field, string);
 		cancel.run();
 	}
 
@@ -47,7 +47,7 @@ public final class DanceStringEditor extends JPanel {
 	                         final Runnable cancel) {
 		super(new BorderLayout());
 		this.string = string;
-		field = new JTextField(string, 26);
+		field = TextUndo.install(new JTextField(string, 26));
 		field.addActionListener(this::okListener);
 		this.cancel = cancel;
 		this.consumer = consumer;

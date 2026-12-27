@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
 public final class DanceSelectionPanel extends JSplitPane {
 	private final DanceSearchResultsListModel danceListModel;
 	private final JList<@Nullable DanceRow> danceList;
-	private final JTextField filterField = new JTextField(15);
+	private final JTextField filterField = TextUndo.install(new JTextField(15));
 	private final JList<ProgramElement> selectedList;
 	private final ReorderableListModel<ProgramElement> program;
 	private final DanceDatabase db;
