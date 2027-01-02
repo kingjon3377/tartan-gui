@@ -18,8 +18,10 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="lovelace.tartan" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="lovelace.tartan" target="21" />
+    </bytecodeTargetLevel>
   </component>
 </project>
