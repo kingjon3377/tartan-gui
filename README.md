@@ -18,4 +18,13 @@ SQLite database driver](https://github.com/xerial/sqlite-jdbc), under the terms
 of the Apache license, which is found in the file ApacheLicense.md in this
 repository.
 
+This application uses the following icons, which I believe the authors have
+released into the public domain:
+
+- [Green check-mark](openclipart.org/227976) and [red
+  X](openclipart.org/227977) by
+  "[isaiah658](https://openclipart.org/artist/isaiah658)"
+- [Left](openclipart.org/202787) and [right](openclipart.org/202788) arrows by
+  "[Mondspeer](https://openclipart.org/artist/mondspeer)"
+
 [![Build Status](https://github.com/kingjon3377/tartan-gui/actions/workflows/build.yml/badge.svg)](https://github.com/kingjon3377/tartan-gui/actons?query=workflows/build.yml)
