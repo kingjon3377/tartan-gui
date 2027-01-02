@@ -1,10 +1,12 @@
 package lovelace.tartan.gui;
 
 import java.awt.Component;
+import java.awt.KeyboardFocusManager;
 import java.util.ArrayList;
 import java.util.EventObject;
 import java.util.List;
 import javax.swing.DefaultCellEditor;
+import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.event.CellEditorListener;
@@ -14,6 +16,9 @@ import lovelace.tartan.model.Figure;
 import lovelace.tartan.model.NamedFigure;
 import lovelace.tartan.model.SimplestMember;
 import org.jspecify.annotations.Nullable;
+
+import static java.awt.KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS;
+import static java.awt.KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS;
 
 /**
  * A component to allow the user to edit movements in a dance.
@@ -32,7 +37,7 @@ public class DanceElementEditor implements TableCellEditor {
 												 final boolean isSelected, final int row,
 												 final int column) {
 		current = value;
-		return switch (value) {
+		final Component editingComponent = switch (value) {
 			case final NamedFigure namedFigure -> new NamedFigureEditor(namedFigure,
 					this::stopCellEditing);
 			case final SimplestMember simplestMember ->
@@ -43,6 +48,17 @@ public class DanceElementEditor implements TableCellEditor {
 					.getTableCellEditorComponent(table, value, isSelected, row,
 							column);
 		};
+		if (editingComponent instanceof JPanel) {
+			// A JTable uses Tab to navigate cells. Composite editors need the normal
+			// traversal keys so Tab moves between their fields and buttons instead.
+			final KeyboardFocusManager focusManager =
+					KeyboardFocusManager.getCurrentKeyboardFocusManager();
+			editingComponent.setFocusTraversalKeys(FORWARD_TRAVERSAL_KEYS,
+					focusManager.getDefaultFocusTraversalKeys(FORWARD_TRAVERSAL_KEYS));
+			editingComponent.setFocusTraversalKeys(BACKWARD_TRAVERSAL_KEYS,
+					focusManager.getDefaultFocusTraversalKeys(BACKWARD_TRAVERSAL_KEYS));
+		}
+		return editingComponent;
 	}
 
 	@SuppressWarnings("SuspiciousGetterSetter")
