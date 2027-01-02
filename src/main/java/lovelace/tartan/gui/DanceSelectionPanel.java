@@ -107,6 +107,7 @@ public final class DanceSelectionPanel extends JSplitPane {
 		final JPanel left =
 				BorderedPanel.verticalLine(filterPanel, new JScrollPane(danceList),
 						null);
+		TextUndo.startEditing(filterField);
 		filterField.addActionListener(this::filterDanceList);
 		selectedList = new JList<>(program);
 		selectedList.setMinimumSize(new Dimension(400, 100));

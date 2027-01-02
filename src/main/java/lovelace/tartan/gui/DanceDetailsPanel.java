@@ -92,6 +92,7 @@ public final class DanceDetailsPanel extends JPanel {
 	@SuppressWarnings("HardcodedFileSeparator") // Not a file separator at all
 	public DanceDetailsPanel() {
 		super(new BorderLayout());
+		TextUndo.startEditing(titleField, sourceField);
 		final JPanel topPanel = BorderedPanel.verticalLine(
 				BorderedPanel.horizontalLine(titleLabel, titleField, null), null,
 				BorderedPanel.horizontalLine(new JLabel("Source/Deviser:"), sourceField,
@@ -155,6 +156,7 @@ public final class DanceDetailsPanel extends JPanel {
 					"Dance details panel can only show details of dance or intermission");
 		}
 		revert.run();
+		TextUndo.startEditing(titleField, sourceField);
 	}
 
 	@Override
